@@ -140,11 +140,11 @@ export function Hero() {
       </div>
 
       <div className="relative border-t border-white/10 bg-white/[0.04]">
-        <div className="container-page grid grid-cols-2 divide-x divide-white/10 py-6 sm:py-8 lg:grid-cols-4">
+        <div className="container-page grid grid-cols-2 gap-y-5 py-6 sm:py-8 lg:grid-cols-4 lg:gap-y-0 lg:divide-x lg:divide-white/10">
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="flex flex-col gap-1 px-3 py-2 first:pl-0 last:pr-0 sm:px-6"
+              className="flex min-w-0 flex-col gap-1 px-3 py-1 first:pl-0 last:pr-0 sm:px-6"
             >
               <span className="font-heading text-2xl font-bold text-white sm:text-3xl">
                 {stat.value}

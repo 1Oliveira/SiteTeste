@@ -3,10 +3,10 @@ import { Archivo, Geist, Geist_Mono } from "next/font/google"
 
 import "@workspace/ui/globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
-import { site } from "@/lib/site"
-import { cn } from "@workspace/ui/lib/utils";
+import { coverageCities, site } from "@/lib/site"
+import { cn } from "@workspace/ui/lib/utils"
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
@@ -19,45 +19,73 @@ const fontDisplay = Archivo({
   display: "swap",
 })
 
+const siteUrl = "https://mundialtelhasebobinas.com.br"
+const ogImage = {
+  url: "/images/og-mundial-telhas.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Mundial Telhas e Bobinas — telhas de aluzinco e bobinas sob medida em Cascavel/PR",
+}
+
+const title =
+  "Telhas de Aluzinco e Bobinas sob Medida | Mundial Telhas e Bobinas"
+const description =
+  "Orçamento rápido de telhas de aluzinco, bobinas de aço e acessórios em Cascavel e todo o Oeste do PR. Corte sob medida, nota fiscal e entrega em até 48h. Fale agora no WhatsApp."
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Mundial Telhas e Bobinas | Telhas de aluzinco em Cascavel",
+    default: title,
     template: "%s | Mundial Telhas e Bobinas",
   },
-  description:
-    "Telhas de aluzinco onduladas e trapezoidais, bobinas de 0,43 mm e 0,50 mm e acessórios sob medida. Entrega em até 48h em Cascavel e todo o Oeste do Paraná.",
+  description,
+  applicationName: site.name,
+  category: "business",
   keywords: [
-    "telha de aluzinco",
-    "telha trapezoidal",
+    "telha de aluzinco Cascavel",
+    "telha trapezoidal Cascavel",
+    "telha ondulada aluzinco",
+    "bobina de aço Cascavel",
     "bobina de aluzinco",
     "bobina de galvalume",
-    "telhas Cascavel",
-    "distribuidora de telhas",
-    "cobertura metálica",
+    "distribuidora de telhas Cascavel",
+    "cobertura metálica Oeste do Paraná",
+    "orçamento de telhas",
+    "telhas com entrega em 48h",
   ],
-  authors: [{ name: site.name }],
+  authors: [{ name: site.name, url: siteUrl }],
   creator: site.name,
-  metadataBase: new URL("https://mundialtelhasebobinas.com.br"),
+  publisher: site.name,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: "https://mundialtelhasebobinas.com.br",
+    url: siteUrl,
     siteName: site.name,
-    title: "Mundial Telhas e Bobinas | Telhas de aluzinco em Cascavel",
+    title,
     description:
-      "Telhas, bobinas de aço e acessórios sob medida com entrega em até 48h na região Oeste do Paraná.",
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=1200&q=80",
-        width: 1200,
-        height: 630,
-        alt: "Cobertura residencial em telha metálica aluzinco",
-      },
-    ],
+      "Telhas, bobinas de aço e acessórios sob medida com entrega em até 48h em Cascavel e região. Peça seu orçamento no WhatsApp.",
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description:
+      "Telhas, bobinas de aço e acessórios sob medida com entrega em até 48h em Cascavel e região. Peça seu orçamento no WhatsApp.",
+    images: [ogImage.url],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 }
 
@@ -65,6 +93,45 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: "#1b2430",
+  colorScheme: "light",
+}
+
+const localBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HardwareStore",
+  "@id": `${siteUrl}/#business`,
+  name: site.name,
+  url: siteUrl,
+  image: `${siteUrl}${ogImage.url}`,
+  description: site.description,
+  telephone: `+${site.phoneRaw}`,
+  email: site.email,
+  priceRange: "$$",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Av. das Torres, 1420 — Vila A",
+    addressLocality: "Cascavel",
+    addressRegion: "PR",
+    addressCountry: "BR",
+  },
+  areaServed: coverageCities.map((city) => ({
+    "@type": "City",
+    name: city,
+  })),
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "07:30",
+      closes: "18:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: "Saturday",
+      opens: "08:00",
+      closes: "12:00",
+    },
+  ],
 }
 
 export default function RootLayout({
@@ -85,6 +152,15 @@ export default function RootLayout({
       )}
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(localBusinessJsonLd).replace(
+              /</g,
+              "\\u003c"
+            ),
+          }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
