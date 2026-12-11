@@ -36,7 +36,8 @@ export function SiteHeader() {
           <p className="flex min-w-0 items-center gap-1.5">
             <Truck className="text-brand size-3.5 shrink-0" />
             <span className="truncate">
-              Entrega em até 48h na região Oeste do PR
+              Entrega em até 48h
+              <span className="hidden sm:inline"> na região Oeste do PR</span>
             </span>
           </p>
           <div className="flex shrink-0 items-center gap-4">

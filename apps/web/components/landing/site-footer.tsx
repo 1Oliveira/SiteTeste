@@ -143,12 +143,12 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-page flex flex-col items-start justify-between gap-3 py-5 text-xs sm:flex-row sm:items-center">
+        <div className="container-page flex flex-col items-start justify-between gap-3 pt-5 pb-20 text-xs sm:flex-row sm:items-center sm:py-5">
           <p>
             © {new Date().getFullYear()} {site.name}. Todos os direitos
             reservados. CNPJ {site.cnpj}
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="text-white/40">
               Preços e prazos sujeitos a confirmação.
             </span>

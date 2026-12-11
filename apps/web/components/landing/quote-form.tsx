@@ -144,7 +144,7 @@ export function QuoteForm() {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <Label>Produto de interesse</Label>
+          <Label htmlFor="quote-product">Produto de interesse</Label>
           <Select value={product} onValueChange={(value) => setProduct(value ?? "")}>
             <SelectTrigger id="quote-product" className="h-11 w-full bg-transparent">
               <SelectValue placeholder="Selecione o produto" />

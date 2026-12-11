@@ -32,6 +32,7 @@ import {
 
 export function ProductsSection() {
   const [selected, setSelected] = React.useState<Product | null>(null)
+  const panelRef = React.useRef<HTMLDivElement>(null)
 
   return (
     <section id="produtos" className="section-pad border-b bg-background">
@@ -113,93 +114,104 @@ export function ProductsSection() {
           if (!open) setSelected(null)
         }}
       >
-        <DialogContent className="max-h-[92svh] overflow-y-auto p-5 sm:max-w-2xl">
+        <DialogContent
+          initialFocus={panelRef}
+          className="flex max-h-[92svh] flex-col gap-0 overflow-hidden p-0 sm:max-w-2xl [&>[data-slot=dialog-close]]:top-3 [&>[data-slot=dialog-close]]:right-3 [&>[data-slot=dialog-close]]:bg-background/90 [&>[data-slot=dialog-close]]:text-steel [&>[data-slot=dialog-close]]:shadow-sm [&>[data-slot=dialog-close]]:backdrop-blur [&>[data-slot=dialog-close]]:hover:bg-background"
+        >
           {selected ? (
             <>
-              <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-steel-soft">
+              <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-steel-soft">
                 <Image
                   src={selected.image}
-                  alt={selected.name}
+                  alt={`${selected.name} da Mundial Telhas e Bobinas`}
                   fill
                   sizes="(max-width: 640px) 92vw, 640px"
                   className="object-cover"
                 />
               </div>
-              <DialogHeader className="gap-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  {selected.badge ? (
-                    <Badge className="bg-brand text-brand-foreground">
-                      {selected.badge}
-                    </Badge>
-                  ) : null}
-                  <span className="text-muted-foreground text-xs font-medium">
-                    {selected.price} {selected.priceNote}
-                  </span>
-                </div>
-                <DialogTitle className="text-steel text-xl font-bold sm:text-2xl">
-                  {selected.name}
-                </DialogTitle>
-                <DialogDescription className="text-sm leading-relaxed">
-                  {selected.description}
-                </DialogDescription>
-              </DialogHeader>
+              <div
+                ref={panelRef}
+                tabIndex={-1}
+                className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-5 outline-none"
+              >
+                <DialogHeader className="gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {selected.badge ? (
+                      <Badge className="bg-brand text-brand-foreground">
+                        {selected.badge}
+                      </Badge>
+                    ) : null}
+                    <span className="text-muted-foreground text-xs font-medium">
+                      {selected.price} {selected.priceNote}
+                    </span>
+                  </div>
+                  <DialogTitle className="text-steel text-xl font-bold sm:text-2xl">
+                    {selected.name}
+                  </DialogTitle>
+                  <DialogDescription className="text-sm leading-relaxed">
+                    {selected.description}
+                  </DialogDescription>
+                </DialogHeader>
 
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-xl border bg-muted/40 p-4">
-                  <p className="text-steel mb-3 text-xs font-bold tracking-wider uppercase">
-                    Ficha técnica
-                  </p>
-                  <dl className="space-y-2">
-                    {selected.specs.map((spec) => (
-                      <div
-                        key={spec.label}
-                        className="flex items-start justify-between gap-3 text-sm"
-                      >
-                        <dt className="text-muted-foreground">{spec.label}</dt>
-                        <dd className="text-steel text-right font-medium">
-                          {spec.value}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="rounded-xl border bg-muted/40 p-4">
+                    <p className="text-steel mb-3 text-xs font-bold tracking-wider uppercase">
+                      Ficha técnica
+                    </p>
+                    <dl className="space-y-2">
+                      {selected.specs.map((spec) => (
+                        <div
+                          key={spec.label}
+                          className="flex items-start justify-between gap-3 text-sm"
+                        >
+                          <dt className="text-muted-foreground">
+                            {spec.label}
+                          </dt>
+                          <dd className="text-steel text-right font-medium">
+                            {spec.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                  <div className="rounded-xl border bg-muted/40 p-4">
+                    <p className="text-steel mb-3 text-xs font-bold tracking-wider uppercase">
+                      Incluso no pedido
+                    </p>
+                    <ul className="space-y-2">
+                      {selected.highlights.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2 text-sm"
+                        >
+                          <Check className="text-brand mt-0.5 size-4 shrink-0" />
+                          <span className="text-muted-foreground">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-                <div className="rounded-xl border bg-muted/40 p-4">
-                  <p className="text-steel mb-3 text-xs font-bold tracking-wider uppercase">
-                    Incluso no pedido
+
+                <DialogFooter className="mx-0 mb-0 gap-2 border-0 bg-transparent p-0 sm:flex-row">
+                  <a
+                    href={whatsappLink(
+                      `Olá! Quero um orçamento de ${selected.name}. Podem me ajudar?`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(
+                      buttonVariants({ size: "lg" }),
+                      "bg-brand text-brand-foreground hover:bg-brand/90 h-11 w-full gap-2 font-semibold sm:w-auto"
+                    )}
+                  >
+                    <WhatsAppIcon className="size-4" />
+                    Solicitar orçamento
+                  </a>
+                  <p className="text-muted-foreground text-xs">
+                    Atendimento em até 2h úteis.
                   </p>
-                  <ul className="space-y-2">
-                    {selected.highlights.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2 text-sm"
-                      >
-                        <Check className="text-brand mt-0.5 size-4 shrink-0" />
-                        <span className="text-muted-foreground">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                </DialogFooter>
               </div>
-
-              <DialogFooter className="mx-0 mb-0 gap-2 border-0 bg-transparent p-0 sm:flex-row">
-                <a
-                  href={whatsappLink(
-                    `Olá! Quero um orçamento de ${selected.name}. Podem me ajudar?`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
-                    buttonVariants({ size: "lg" }),
-                    "bg-brand text-brand-foreground hover:bg-brand/90 h-11 w-full gap-2 font-semibold sm:w-auto"
-                  )}
-                >
-                  <WhatsAppIcon className="size-4" />
-                  Solicitar orçamento
-                </a>
-                <p className="text-muted-foreground text-xs">
-                  Atendimento em até 2h úteis.
-                </p>
-              </DialogFooter>
             </>
           ) : null}
         </DialogContent>

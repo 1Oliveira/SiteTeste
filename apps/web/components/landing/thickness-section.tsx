@@ -122,8 +122,12 @@ export function ThicknessSection() {
                 <p className="text-muted-foreground text-sm leading-relaxed">
                   {thickness.summary}
                 </p>
-                <div className="overflow-hidden rounded-xl border">
+                <div className="overflow-x-auto rounded-xl border">
                   <Table>
+                    <caption className="sr-only">
+                      Comparativo de especificações da telha de aluzinco{" "}
+                      {thickness.label}
+                    </caption>
                     <TableHeader>
                       <TableRow className="bg-muted/60 hover:bg-muted/60">
                         <TableHead className="text-steel w-[42%] text-xs font-bold tracking-wide whitespace-normal uppercase">
